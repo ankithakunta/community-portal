@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityConnect – Community Event Portal</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav id="mainNav">
+    <div class="nav-logo">City<span>Connect</span></div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#events">Events</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#register">Register</a></li>
+      <li><a href="#feedback">Feedback</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#map">Map</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle">☰</button>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+
+    <!-- Home Section -->
+    <section id="home" class="hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow">Welcome to</p>
+        <h1 class="hero-title">CityConnect<br/><span>Event Portal</span></h1>
+        <div id="welcomeBanner">
+          👋 Welcome back! You have <strong>3 upcoming events</strong>.
+          <span class="special-offer" style="color:#ff4d6d; font-weight:700;">🎉 Early bird discount: 20% OFF!</span>
+        </div>
+        <a href="#events" class="btn-primary">Explore Events</a>
+      </div>
+      <div class="hero-ticker">
+        <span id="tickerText">🔔 Town Hall Meeting — June 5 &nbsp;&nbsp;|&nbsp;&nbsp; 🎨 Art Fair — June 12 &nbsp;&nbsp;|&nbsp;&nbsp; 🏃 Marathon — June 20 &nbsp;&nbsp;|&nbsp;&nbsp; 🌿 Garden Festival — July 3</span>
+      </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="section-pad">
+      <div class="container">
+        <div class="section-header">
+          <h2>Upcoming <span>Events</span></h2>
+          <p>Discover what's happening in your community</p>
+        </div>
+        <div class="events-grid" id="eventsGrid">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-pad alt-bg">
+      <div class="container">
+        <div class="section-header">
+          <h2>Event <span>Gallery</span></h2>
+          <p>Moments captured from past community events</p>
+        </div>
+        <table class="gallery-table" id="galleryTable">
+          <caption>Highlights from Community Events 2024–2025</caption>
+          <tbody>
+            <!-- 2 rows × 3 cols rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="section-pad">
+      <div class="container narrow">
+        <div class="section-header">
+          <h2>Event <span>Registration</span></h2>
+          <p>Secure your spot at the next community event</p>
+        </div>
+        <form id="registrationForm" novalidate>
+          <div class="form-group">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required autofocus />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" />
+            <span class="field-hint" id="phoneHint"></span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="eventDate">Preferred Date</label>
+              <input type="date" id="eventDate" name="eventDate" required />
+            </div>
+            <div class="form-group">
+              <label for="eventType">Event Type</label>
+              <select id="eventType" name="eventType" required>
+                <option value="">-- Select Event --</option>
+                <option value="townhall">Town Hall Meeting — ₹0</option>
+                <option value="artfair">Art Fair — ₹150</option>
+                <option value="marathon">Marathon — ₹200</option>
+                <option value="garden">Garden Festival — ₹100</option>
+                <option value="workshop">Tech Workshop — ₹300</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Additional Message</label>
+            <textarea id="message" name="message" placeholder="Any special requirements or questions..." rows="4"></textarea>
+          </div>
+          <div class="fee-display" id="feeDisplay" style="display:none">
+            💰 Event Fee: <strong id="feeAmount"></strong>
+          </div>
+          <button type="submit" class="btn-primary full-width" id="submitBtn" onclick="handleRegister(event)">
+            Register Now
+          </button>
+          <output id="formOutput" class="form-output"></output>
+        </form>
+      </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="section-pad alt-bg">
+      <div class="container narrow">
+        <div class="section-header">
+          <h2>Share Your <span>Feedback</span></h2>
+          <p>Your voice shapes the community</p>
+        </div>
+        <div class="feedback-form">
+          <div class="form-group">
+            <label for="fbEvent">Select Event</label>
+            <select id="fbEvent" onchange="showEventFee(this)">
+              <option value="">-- Select an Event --</option>
+              <option value="townhall" data-fee="Free">Town Hall Meeting</option>
+              <option value="artfair" data-fee="₹150">Art Fair</option>
+              <option value="marathon" data-fee="₹200">Marathon</option>
+              <option value="garden" data-fee="₹100">Garden Festival</option>
+              <option value="workshop" data-fee="₹300">Tech Workshop</option>
+            </select>
+            <div class="event-fee-tag" id="eventFeeTag"></div>
+          </div>
+          <div class="form-group">
+            <label for="fbPhone">Phone (for follow-up)</label>
+            <input type="tel" id="fbPhone" placeholder="+91 XXXXX XXXXX"
+              onblur="validatePhone(this)" />
+            <span class="field-hint" id="fbPhoneHint"></span>
+          </div>
+          <div class="form-group">
+            <label for="fbText">Your Feedback
+              <span class="char-counter" id="charCounter">0 / 300</span>
+            </label>
+            <textarea id="fbText" maxlength="300" rows="5"
+              placeholder="Tell us about your experience..."
+              onkeyup="countChars(this)" onkeydown="countChars(this)"></textarea>
+          </div>
+          <button class="btn-primary full-width" onclick="submitFeedback()">
+            Submit Feedback
+          </button>
+          <output id="feedbackOutput" class="form-output"></output>
+        </div>
+      </div>
+    </section>
+
+    <!-- Media Section -->
+    <section id="media" class="section-pad">
+      <div class="container narrow">
+        <div class="section-header">
+          <h2>Event <span>Promo</span></h2>
+          <p>Watch the latest community event invite</p>
+        </div>
+        <div class="video-wrapper">
+          <video id="promoVideo" controls width="100%"
+            oncanplay="videoReady()"
+            poster="https://placehold.co/800x450/1a1a2e/e0c97e?text=CityConnect+Event+Promo">
+            <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+          <div class="video-status" id="videoStatus">⏳ Loading video...</div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="preferences-card">
+          <h3>🔖 Your Saved Preferences</h3>
+          <p>We remember your favourite event type across visits.</p>
+          <div class="pref-row">
+            <select id="prefEventType">
+              <option value="">-- Select --</option>
+              <option value="townhall">Town Hall</option>
+              <option value="artfair">Art Fair</option>
+              <option value="marathon">Marathon</option>
+              <option value="garden">Garden Festival</option>
+              <option value="workshop">Tech Workshop</option>
+            </select>
+            <button class="btn-secondary" onclick="savePreference()">Save</button>
+            <button class="btn-danger" onclick="clearPreferences()">Clear All</button>
+          </div>
+          <p class="pref-status" id="prefStatus"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Map / Geolocation Section -->
+    <section id="map" class="section-pad alt-bg">
+      <div class="container narrow">
+        <div class="section-header">
+          <h2>Find <span>Nearby Events</span></h2>
+          <p>Locate events closest to your current position</p>
+        </div>
+        <div class="map-card">
+          <button class="btn-primary" onclick="findLocation()">📍 Find Nearby Events</button>
+          <div class="location-output" id="locationOutput">
+            <p class="placeholder-text">Click the button to detect your location.</p>
+          </div>
+          <div class="nearby-events" id="nearbyEvents"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">City<span>Connect</span></div>
+      <p>© 2025 CityConnect. All rights reserved.</p>
+      <a href="help.html" target="_blank" class="footer-link">Help & Documentation ↗</a>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

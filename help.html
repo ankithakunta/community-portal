@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Help & Documentation – CityConnect</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    body { padding-top: 80px; }
+    .help-content { max-width: 760px; margin: 0 auto; padding: 4rem 1.5rem; }
+    .help-content h1 { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; margin-bottom: 1rem; }
+    .help-content h1 span { color: #e0c97e; }
+    .help-content h2 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; margin: 2rem 0 .5rem; color: #e0c97e; }
+    .help-content p, .help-content li { color: #b0b0c0; line-height: 1.8; margin-bottom: .5rem; }
+    .help-content ul { padding-left: 1.5rem; }
+    .back-link { display: inline-block; margin-bottom: 2rem; color: #e0c97e; font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
+    .badge { display: inline-block; background: rgba(224,201,126,0.15); border: 1px solid #a9965c; color: #e0c97e; padding: .15rem .6rem; border-radius: 4px; font-size: .8rem; margin-right: .4rem; }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav id="mainNav">
+    <div class="nav-logo">City<span>Connect</span></div>
+    <ul class="nav-links">
+      <li><a href="index.html">← Back to Portal</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="help-content">
+      <a href="index.html" class="back-link">← Back to CityConnect Portal</a>
+      <h1>Help &amp; <span>Documentation</span></h1>
+      <p>Welcome to the CityConnect Community Event Portal documentation. Below you'll find guides for using every feature of the portal.</p>
+
+      <h2>🏠 Home & Welcome Banner</h2>
+      <p>The home page displays upcoming event announcements in the ticker strip at the bottom. The welcome banner shows your upcoming events and any active promotions. These are personalised using <span class="badge">sessionStorage</span>.</p>
+
+      <h2>📅 Events Section</h2>
+      <p>Browse all upcoming community events. Each card shows:</p>
+      <ul>
+        <li>Event name, category tag, and date</li>
+        <li>Venue / location</li>
+        <li>Registration fee</li>
+      </ul>
+
+      <h2>🖼 Gallery</h2>
+      <p>The gallery shows images from past events in a 2×3 table layout. <strong>Double-click any image</strong> to enlarge it. Click anywhere else to close.</p>
+
+      <h2>📝 Registration Form</h2>
+      <p>Fill in your name, email, preferred date, and event type to register. The form validates all required fields before submission. The selected event fee is displayed dynamically. Your last registration is saved in <span class="badge">sessionStorage</span>.</p>
+
+      <h2>💬 Feedback</h2>
+      <p>Use the Feedback section to share your experience. Features include:</p>
+      <ul>
+        <li>Real-time character counter (max 300 characters)</li>
+        <li>Phone number validation on blur</li>
+        <li>Event fee shown on dropdown change</li>
+      </ul>
+
+      <h2>🎬 Media & Preferences</h2>
+      <p>The promo video section shows the event invitation video. A "Video ready to play" message appears once the video is loaded. Use the Preferences card to save your favourite event type — it persists across sessions via <span class="badge">localStorage</span>. You can clear all preferences at any time.</p>
+
+      <h2>📍 Geolocation</h2>
+      <p>Click <em>"Find Nearby Events"</em> to detect your location and see the nearest events. Your browser will ask for permission — please allow it for this feature to work. The system uses high-accuracy GPS when available.</p>
+
+      <h2>🛠 Debugging (DevTools)</h2>
+      <p>Open Chrome DevTools (F12) and explore:</p>
+      <ul>
+        <li><strong>Console</strong>: All exercise outputs are logged with labels.</li>
+        <li><strong>Sources</strong>: Set breakpoints in <code>js/app.js</code>.</li>
+        <li><strong>Application → Storage</strong>: Inspect localStorage and sessionStorage.</li>
+        <li>Type <code>window.debugPortal</code> in the Console for debug helpers.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">City<span>Connect</span></div>
+      <p>© 2025 CityConnect. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
